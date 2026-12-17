@@ -65,10 +65,16 @@ parts:
     build-packages:
       - build-essential
       - git
-      - patch
     override-pull: |
       craftctl default
-      patch -p1 < "$CRAFT_PROJECT_DIR/snap/patches/shared-shell-directory.patch"
+      # The host shell and the snap must both be able to read the cd directive.
+      for template in templates/bash.sh templates/zsh.zsh templates/fish.fish; do
+        if [ "$(grep -Fc '(mktemp)' "$template" || true)" != 1 ]; then
+          printf 'Expected one directory-switch tempfile in %s\n' "$template" >&2
+          exit 1
+        fi
+        sed -i 's|(mktemp)|(mktemp "$HOME/snap/worktrunk/common/tmp/wt.XXXXXXXXXX")|' "$template"
+      done
     override-build: |
       craftctl default
       strip "$CRAFT_PART_INSTALL/bin/wt"
