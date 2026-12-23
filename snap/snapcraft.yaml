@@ -1,6 +1,6 @@
 name: worktrunk
 base: core26
-version: '0.81.0'
+version: '0.85.1'
 title: Worktrunk
 icon: snap/gui/worktrunk.png
 summary: Manage Git worktrees from your terminal
