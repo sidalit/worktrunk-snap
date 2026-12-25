@@ -6,13 +6,32 @@ icon: snap/gui/worktrunk.png
 summary: Manage Git worktrees from your terminal
 description: |
   Worktrunk creates, lists, switches, merges and removes Git worktrees using
-  branch names. It includes an interactive picker, configurable worktree
-  paths and project hooks.
+  branch names. It includes an interactive picker, configurable worktree paths
+  and project hooks.
 
-  Git is included. Repositories must be in your home directory or on
-  connected removable media. Shell integration supports Bash, Zsh and Fish.
-  Host-installed agents, development tools, Git credentials and configuration
-  are not available inside this strictly confined snap.
+  **Getting started**
+
+  Set your Git name and email, then run Worktrunk in a repository:
+
+     worktrunk.git config --global user.name "Your Name"
+     worktrunk.git config --global user.email "you@example.com"
+     worktrunk list
+
+  To change folders automatically when you switch, add this line to ~/.bashrc.
+  Zsh and Fish are also supported:
+
+     eval "$(worktrunk config shell init bash --cmd worktrunk)"
+
+  **Settings**
+
+  The configuration file is
+  ~/snap/worktrunk/common/.config/worktrunk/config.toml.
+
+  **Access**
+
+  Worktrunk can use repositories in your home directory. Agents, editors,
+  build tools, SSH keys and Git settings from your system are not available to
+  it, so push and pull with your own Git.
 license: MIT OR Apache-2.0
 grade: stable
 confinement: strict
